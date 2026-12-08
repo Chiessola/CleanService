@@ -1,0 +1,3 @@
+-- À importer dans phpMyAdmin (base existante) : suivi des passages du vidangeur
+SET NAMES utf8mb4;
+CREATE TABLE IF NOT EXISTS passages(id INT AUTO_INCREMENT PRIMARY KEY, subscription_id INT NOT NULL, user_id INT NOT NULL, scheduled_date DATE NOT NULL, scheduled_time TIME NOT NULL, status ENUM('planned','confirmed','missed') DEFAULT 'planned', confirmed_at DATETIME NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY uq_p(subscription_id,scheduled_date), FOREIGN KEY(subscription_id) REFERENCES subscriptions(id) ON DELETE CASCADE, FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE) ENGINE=InnoDB;
